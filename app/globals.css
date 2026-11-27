@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* Culorile vin din tema activă (content/site.ts → variabile CSS pe <html>). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-deep: var(--deep);
+  --color-deep-ink: var(--deep-ink);
+  --color-deep-muted: var(--deep-muted);
+  --color-deep-accent: var(--deep-accent);
+  --font-display: var(--font-titluri), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font-feature-settings: "kern", "liga"; }
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; border-radius: 2px; }
+.on-deep :focus-visible { outline-color: var(--deep-accent); }
+
+@layer components {
+/* ── Tipografie ── */
+.display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.04; text-wrap: balance; }
+.display em { font-style: italic; color: var(--accent-ink); }
+.on-deep .display em { color: var(--deep-accent); }
+[data-theme="barber"] .display { text-transform: uppercase; font-weight: 500; letter-spacing: 0.005em; line-height: 0.98; }
+[data-theme="barber"] .display em { font-style: normal; }
+
+.eyebrow { font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 600; color: var(--accent-ink); }
+.on-deep .eyebrow { color: var(--deep-accent); }
+.eyebrow-line { display: inline-flex; align-items: center; gap: .9rem; }
+.eyebrow-line::before { content: ""; width: 2.25rem; height: 1px; background: currentColor; opacity: .7; }
+
+.num { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+
+/* Eticheta „[exemplu]” pentru date fictive */
+.ex {
+  display: inline-block; vertical-align: middle; white-space: nowrap;
+  font-family: var(--font-sans); font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: none; font-style: normal;
+  line-height: 1.5; padding: 0 .5em; border-radius: 999px;
+  color: var(--accent-ink); border: 1px dashed color-mix(in srgb, var(--accent-ink) 55%, transparent);
+}
+.on-deep .ex { color: var(--deep-accent); border-color: color-mix(in srgb, var(--deep-accent) 55%, transparent); }
+
+/* ── Linii fine și forme ── */
+.hairline { height: 1px; background: var(--line); }
+.arch { border-radius: 999px 999px 0 0; }
+[data-theme="barber"] .arch { border-radius: 2px; }
+.radius { border-radius: 1.25rem; }
+[data-theme="barber"] .radius { border-radius: 4px; }
+
+/* Textură fină (zgomot SVG mic, repetat) */
+.grain { position: relative; isolation: isolate; }
+.grain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+/* ── Butoane ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3rem; padding: 0 1.6rem;
+  font-size: .82rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border-radius: 999px;
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, transform .4s ease;
+}
+[data-theme="barber"] .btn { border-radius: 3px; }
+.btn-primary { background: var(--btn); color: var(--btn-ink); }
+.btn-primary:hover { background: var(--accent-ink); color: var(--bg); }
+[data-theme="barber"] .btn-primary:hover { background: var(--ink); color: var(--bg); }
+.btn-ghost { border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.on-deep .btn-ghost, .on-photo .btn-ghost { border-color: color-mix(in srgb, var(--deep-ink) 45%, transparent); color: var(--deep-ink); }
+.on-photo .btn-ghost { border-color: rgb(255 255 255 / .55); color: #fff; }
+.on-photo .btn-ghost:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
+.btn .arrow { transition: transform .4s ease; }
+.btn:hover .arrow { transform: translateX(3px); }
+
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s ease; }
+.link-u:hover { background-size: 100% 1px; }
+
+/* ── Carduri și imagini ── */
+.card { background: var(--surface); border: 1px solid var(--line); transition: border-color .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s ease; }
+@media (hover: hover) {
+  .card:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); transform: translateY(-4px); box-shadow: 0 30px 60px -40px rgb(0 0 0 / .35); }
+}
+.zoom { overflow: hidden; }
+.zoom img { transition: transform 1.4s cubic-bezier(.2,.7,.2,1), filter 1s ease; }
+@media (hover: hover) { .zoom:hover img, .zoom:focus-visible img { transform: scale(1.045); } }
+
+/* Gradare unitară a pozelor, per temă */
+.photo { filter: saturate(.9) sepia(.06); }
+[data-theme="barber"] .photo { filter: saturate(.82) contrast(1.04); }
+
+/* ── Header care se micșorează la scroll ── */
+.site-header { transition: background-color .5s ease, box-shadow .5s ease, border-color .5s ease; border-bottom: 1px solid transparent; }
+.site-header .bar { transition: height .5s cubic-bezier(.2,.7,.2,1); height: 5.25rem; }
+.site-header .logo { transition: font-size .5s cubic-bezier(.2,.7,.2,1); }
+.site-header[data-scrolled="true"] { background: color-mix(in srgb, var(--bg) 96%, transparent); border-color: var(--line); box-shadow: 0 12px 30px -24px rgb(0 0 0 / .4); }
+.site-header[data-scrolled="true"] .bar { height: 4rem; }
+@media (min-width: 768px) { .site-header .bar { height: 6rem; } .site-header[data-scrolled="true"] .bar { height: 4.25rem; } }
+
+/* ── Reveal la scroll ── */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(24px); }
+  .hero-in { animation: hero-in 1.4s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0ms); }
+  @keyframes hero-in { from { transform: translateY(18px); } to { transform: none; } }
+  .hero-img { animation: hero-img 2.4s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes hero-img { from { transform: scale(1.06); } to { transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Taburi și filtre */
+.tab { position: relative; padding: .7rem 0; font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); transition: color .4s ease; }
+.tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"], .tab[aria-pressed="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after, .tab[aria-pressed="true"]::after { transform: scaleX(1); }
+
+/* Linii punctate tip meniu */
+.leader { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--muted) 55%, transparent); transform: translateY(-.3em); min-width: 1.5rem; }
+
+/* Formular */
+.field { width: 100%; min-height: 3rem; padding: .75rem 1rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: .75rem; transition: border-color .3s ease; }
+[data-theme="barber"] .field { border-radius: 3px; }
+.field:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
+.field:focus { outline: none; border-color: var(--accent-ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.field[aria-invalid="true"] { border-color: #b3261e; }
+[data-theme="barber"] .field[aria-invalid="true"] { border-color: #ff8a80; }
+.err { color: #9f2219; }
+[data-theme="barber"] .err { color: #ff9e95; }
+.choice { border: 1px solid var(--line); background: var(--bg); transition: border-color .3s ease, background-color .3s ease; cursor: pointer; }
+.choice:hover { border-color: color-mix(in srgb, var(--ink) 35%, var(--line)); }
+.choice:has(input:checked) { border-color: var(--ink); background: var(--surface2); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+
+dialog::backdrop { background: rgb(10 8 7 / .88); }
+dialog[open] { animation: fade .5s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Masonry */
+.masonry { columns: 2; column-gap: .75rem; }
+.masonry > * { break-inside: avoid; margin-bottom: .75rem; }
+@media (min-width: 768px) { .masonry { columns: 3; column-gap: 1.25rem; } .masonry > * { margin-bottom: 1.25rem; } }
+@media (min-width: 1280px) { .masonry { columns: 4; } }
+
+}
+
+/* Spațiu pentru bara fixă de jos pe mobil */
+@media (max-width: 767px) { body { padding-bottom: 4.5rem; } }
+
+/* ── Print (lista de prețuri) ── */
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; padding: 0 !important; }
+  .no-print { display: none !important; }
+  .print-sheet { padding: 0 !important; }
+  .print-sheet section { break-inside: avoid; }
+  a { text-decoration: none; color: inherit; }
+}
