@@ -2,7 +2,7 @@
 
 Toate fotografiile sunt de pe [Unsplash](https://unsplash.com), sub [Unsplash License](https://unsplash.com/license): uz comercial permis, fără atribuire obligatorie (o oferim oricum). Nicio fotografie nu provine de la un salon real și nicio persoană din imagini nu e prezentată ca angajat.
 
-Fișierele optimizate sunt în `public/images/<cheie>-{640,1024,1600}.webp`.
+Fișierele optimizate sunt în `public/images/<cheie>-{480,800,1200,1600}.webp`.
 
 | Cheie | Ce arată | Autor | Sursă |
 |---|---|---|---|

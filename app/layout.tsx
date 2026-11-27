@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Oswald, Playfair_Display } from "next/font/google";
+import { Inter } from "next/font/google";
+import { displayFont } from "@/lib/display-font";
 import "./globals.css";
 import { categorii, firma } from "@/content/site";
 import { cssVars, numeTema, siteUrl, tema } from "@/lib/theme";
@@ -8,9 +9,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { DemoBanner, MobileBar } from "@/components/Chrome";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin", "latin-ext"], variable: "--font-playfair", display: "swap", style: ["normal", "italic"], preload: false });
-const oswald = Oswald({ subsets: ["latin", "latin-ext"], variable: "--font-oswald", display: "swap", weight: ["400", "500", "600"], preload: false });
+// Fără preload: e fontul de text, cu fallback ajustat metric; lăsăm banda pentru imaginea LCP și fontul titlurilor.
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap", preload: false });
 
 const descriere = `${firma.numeComplet}, ${firma.oras}: tuns, vopsit, balayage, barber, manichiură și cosmetică. Programare online. Site demonstrativ, firmă fictivă.`;
 
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   applicationName: firma.nume,
   openGraph: og({ title: `${firma.numeComplet} — ${firma.slogan}`, description: descriere, path: "/" }),
   twitter: { card: "summary_large_image" },
-  robots: numeTema === "salon" ? undefined : { index: false, follow: true },
   alternates: { canonical: siteUrl + "/" },
 };
 
@@ -51,13 +50,12 @@ const jsonLd = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const font = tema.fontTitluri === "oswald" ? "var(--font-oswald)" : "var(--font-playfair)";
   return (
     <html
       lang="ro"
       data-theme={numeTema}
-      className={`${inter.variable} ${playfair.variable} ${oswald.variable}`}
-      style={{ ...Object.fromEntries(cssVars().split(";").map((d) => d.split(":"))), "--font-titluri": font } as React.CSSProperties}
+      className={`${inter.variable} ${displayFont.variable}`}
+      style={Object.fromEntries(cssVars().split(";").map((d) => d.split(":"))) as React.CSSProperties}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

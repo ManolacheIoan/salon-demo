@@ -7,7 +7,7 @@ const teme = {
 };
 
 for (const [nume, t] of Object.entries(teme)) {
-  const foto = await sharp(`public/images/${t.img}-1024.webp`).resize(520, 630, { fit: "cover", position: "attention" }).toBuffer();
+  const foto = await sharp(`public/images/${t.img}-1200.webp`).resize(520, 630, { fit: "cover", position: "attention" }).toBuffer();
   const titlu = t.upper ? "STUDIO LUMEN" : "Studio Lumen";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="${t.bg}"/>

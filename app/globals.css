@@ -16,7 +16,7 @@
   --color-deep-ink: var(--deep-ink);
   --color-deep-muted: var(--deep-muted);
   --color-deep-accent: var(--deep-accent);
-  --font-display: var(--font-titluri), Georgia, serif;
+  --font-display: var(--font-titluri), Georgia, serif; /* setat de fontul temei (lib/fonts) */
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 

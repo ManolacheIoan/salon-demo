@@ -29,7 +29,7 @@ export function Header() {
   return (
     <header ref={ref} className="site-header no-print sticky top-0 z-40" data-scrolled="false">
       <div className="bar mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 md:px-10">
-        <a href={`${basePath}/`} className="shrink-0" aria-label={`${firma.nume} — pagina principală`}>
+        <a href={`${basePath}/`} className="shrink-0">
           <Logo />
         </a>
         <nav aria-label="Principal" className="hidden lg:block">

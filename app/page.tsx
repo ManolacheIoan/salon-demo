@@ -274,7 +274,7 @@ function Recenzii() {
           <div className="flex items-end gap-5">
             <p className="num text-7xl md:text-8xl">{firma.recenzii.nota}</p>
             <div className="pb-3">
-              <p className="flex gap-1 text-deep-accent" aria-label="5 stele din 5 (exemplu)">
+              <p className="flex gap-1 text-deep-accent" role="img" aria-label="5 stele din 5 (exemplu)">
                 {Array.from({ length: 5 }, (_, i) => <Star key={i} aria-hidden="true" className="size-5 fill-current" strokeWidth={1} />)}
               </p>
               <p className="mt-2 text-sm text-deep-muted">pe Google · {firma.recenzii.numar} recenzii</p>

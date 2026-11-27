@@ -1,6 +1,6 @@
 /**
  * Fotografii stock cu licență liberă (Unsplash License: uz comercial permis, atribuirea nu e obligatorie).
- * Fișiere: public/images/<cheie>-{640,1024,1600}.webp (generate cu `npm run images -- <folder>`).
+ * Fișiere: public/images/<cheie>-{480,800,1200,1600}.webp (generate cu `npm run images -- <folder>`).
  * Autori și surse: CREDITS.md (generat cu `npm run credits`).
  * Toate sunt ilustrative: nicio persoană din poze nu e prezentată ca angajat al salonului.
  */
